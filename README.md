@@ -22,7 +22,7 @@
 ### 2. Запуск контейнеров
 В корне проекта выполните:
 ```bash
-docker compose up -d
+
 
 ## Найденные баги
 В процессе тестирования обнаружено **8 багов**. Все они задокументированы в разделе [Issues](https://github.com/olegbogatencko-coder/qa-diploma/issues).
