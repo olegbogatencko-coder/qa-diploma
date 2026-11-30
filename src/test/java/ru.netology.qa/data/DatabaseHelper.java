@@ -7,12 +7,10 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 public class DatabaseHelper {
-    // Берем креды из переменных окружения, если их нет — используем значения по умолчанию
     private static final String DB_URL = System.getenv().getOrDefault("DB_URL", "jdbc:mysql://localhost:3306/app");
     private static final String USER = System.getenv().getOrDefault("DB_USER", "app");
     private static final String PASS = System.getenv().getOrDefault("DB_PASS", "pass");
 
-    // Метод для очистки таблиц
     public static void clearTables() {
         try (Connection conn = DriverManager.getConnection(DB_URL, USER, PASS);
              Statement stmt = conn.createStatement()) {

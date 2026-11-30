@@ -22,12 +22,10 @@ public class BuyTourTest {
     @BeforeEach
     void setUp() {
         Configuration.timeout = 20000;
-        // Очищаем базу перед каждым тестом через DatabaseHelper
         DatabaseHelper.clearTables();
         mainPage.openPage();
     }
 
-    // --- ВСПОМОГАТЕЛЬНЫЙ МЕТОД ОЖИДАНИЯ ---
     private void waitForStatus(String expectedStatus, boolean isCredit) throws InterruptedException {
         String actualStatus = null;
         for (int i = 0; i < 20; i++) {
@@ -51,7 +49,7 @@ public class BuyTourTest {
         mainPage.clickBuy();
         paymentPage.fillForm("1111 2222 3333 4444", "12", "26", "IVAN IVANOV", "123");
 
-        // Строгая проверка уведомления (если баг — тест упадет)
+        // Строгая проверка: если баг воспроизведется, тест упадет (Issue #3)
         $(".notification__content").shouldBe(visible).shouldHave(text("Операция одобрена Банком"));
 
         waitForStatus("APPROVED", false);
@@ -61,6 +59,10 @@ public class BuyTourTest {
     void shouldNotBuyTourWithDeclinedCard() throws InterruptedException {
         mainPage.clickBuy();
         paymentPage.fillForm("5555 6666 7777 8888", "12", "26", "IVAN IVANOV", "123");
+
+        // Строгая проверка: если баг воспроизведется, тест упадет (Issue #1)
+        $(".notification__content").shouldBe(visible).shouldHave(text("Ошибка! Банк отказал в проведении операции."));
+
         waitForStatus("DECLINED", false);
     }
 
@@ -71,6 +73,7 @@ public class BuyTourTest {
         mainPage.clickBuyInCredit();
         paymentPage.fillForm("1111 2222 3333 4444", "12", "26", "IVAN IVANOV", "123");
 
+        // Строгая проверка: если баг воспроизведется, тест упадет (Issue #3)
         $(".notification__content").shouldBe(visible).shouldHave(text("Операция одобрена Банком"));
 
         waitForStatus("APPROVED", true);
@@ -80,6 +83,10 @@ public class BuyTourTest {
     void shouldNotBuyTourOnCreditWithDeclinedCard() throws InterruptedException {
         mainPage.clickBuyInCredit();
         paymentPage.fillForm("5555 6666 7777 8888", "12", "26", "IVAN IVANOV", "123");
+
+        // Строгая проверка: если баг воспроизведется, тест упадет (Issue #2)
+        $(".notification__content").shouldBe(visible).shouldHave(text("Ошибка! Банк отказал в проведении операции."));
+
         waitForStatus("DECLINED", true);
     }
 }
