@@ -1,5 +1,6 @@
 # Дипломный проект: Автоматизация тестирования сервиса покупки туров
 ![QA Diploma Tests](https://github.com/olegbogatencko-coder/qa-diploma/actions/workflows/qa.yml/badge.svg)
+
 ## Описание
 Данный проект содержит автоматизированные тесты для веб-сервиса "Путешествие дня", который позволяет купить тур с помощью дебетовой карты или в кредит. Приложение взаимодействует с эмулятором банковских сервисов и сохраняет данные в СУБД MySQL.
 
@@ -23,3 +24,27 @@
 В корне проекта выполните:
 ```bash
 docker compose up -d
+```
+## Найденные баги
+
+В процессе тестирования обнаружено **8 багов**. Все они задокументированы в разделе [Issues](https://github.com/olegbogatencko-coder/qa-diploma/issues).
+
+### Критичные (отображение уведомлений)
+- [#1](https://github.com/olegbogatencko-coder/qa-diploma/issues/1) — при отказе в оплате по карте отображается уведомление об успешной оплате
+- [#2](https://github.com/olegbogatencko-coder/qa-diploma/issues/2) — при отказе в кредите отображается уведомление об успешном завершении операции
+- [#3](https://github.com/olegbogatencko-coder/qa-diploma/issues/3) — при успешной оплате отображается ошибка «Банк отказал»
+
+### Валидация (пустые поля)
+- [#4](https://github.com/olegbogatencko-coder/qa-diploma/issues/4) — пустое поле "Номер карты" показывает «Неверный формат»
+- [#5](https://github.com/olegbogatencko-coder/qa-diploma/issues/5) — пустое поле "Месяц" показывает «Неверный формат»
+- [#6](https://github.com/olegbogatencko-coder/qa-diploma/issues/6) — пустое поле "Год" показывает «Неверный формат»
+
+### Валидация (граничные значения)
+- [#7](https://github.com/olegbogatencko-coder/qa-diploma/issues/7) — месяц 13 показывает «Неверно указан срок действия карты»
+- [#8](https://github.com/olegbogatencko-coder/qa-diploma/issues/8) — поле "Владелец" принимает цифры без ошибки
+
+## Документация
+
+- [Report.md](Report.md) — отчёт о проведённом тестировании
+- [Summary.md](Summary.md) — отчёт об автоматизации
+- [Plan.md](Plan.md) — план тестирования
