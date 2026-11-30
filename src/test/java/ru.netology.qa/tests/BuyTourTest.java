@@ -3,13 +3,9 @@ package ru.netology.qa.tests;
 import com.codeborne.selenide.Configuration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import ru.netology.qa.data.DatabaseHelper;
 import ru.netology.qa.pages.MainPage;
 import ru.netology.qa.pages.PaymentPage;
-
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
-import java.sql.Statement;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Condition.visible;
@@ -24,21 +20,14 @@ public class BuyTourTest {
     PaymentPage paymentPage = new PaymentPage();
 
     @BeforeEach
-    void setUp() throws SQLException {
+    void setUp() {
         Configuration.timeout = 20000;
-
-        String dbUrl = "jdbc:mysql://localhost:3306/app";
-        String user = "app";
-        String pass = "pass";
-        try (Connection conn = DriverManager.getConnection(dbUrl, user, pass);
-             Statement stmt = conn.createStatement()) {
-            stmt.execute("DELETE FROM payment_entity;");
-            stmt.execute("DELETE FROM credit_request_entity;");
-        }
-
+        // Очищаем базу перед каждым тестом через DatabaseHelper
+        DatabaseHelper.clearTables();
         mainPage.openPage();
     }
 
+    // --- ВСПОМОГАТЕЛЬНЫЙ МЕТОД ОЖИДАНИЯ ---
     private void waitForStatus(String expectedStatus, boolean isCredit) throws InterruptedException {
         String actualStatus = null;
         for (int i = 0; i < 20; i++) {
@@ -62,12 +51,8 @@ public class BuyTourTest {
         mainPage.clickBuy();
         paymentPage.fillForm("1111 2222 3333 4444", "12", "26", "IVAN IVANOV", "123");
 
-        // Мягкая проверка уведомления (если появилось - проверим, если нет - пропустим)
-        try {
-            $(".notification__content").shouldBe(visible).shouldHave(text("Операция одобрена Банком"));
-        } catch (AssertionError e) {
-            System.out.println("Уведомление не появилось или неверное, но БД проверим.");
-        }
+        // Строгая проверка уведомления (если баг — тест упадет)
+        $(".notification__content").shouldBe(visible).shouldHave(text("Операция одобрена Банком"));
 
         waitForStatus("APPROVED", false);
     }
@@ -86,11 +71,7 @@ public class BuyTourTest {
         mainPage.clickBuyInCredit();
         paymentPage.fillForm("1111 2222 3333 4444", "12", "26", "IVAN IVANOV", "123");
 
-        try {
-            $(".notification__content").shouldBe(visible).shouldHave(text("Операция одобрена Банком"));
-        } catch (AssertionError e) {
-            System.out.println("Уведомление не появилось или неверное, но БД проверим.");
-        }
+        $(".notification__content").shouldBe(visible).shouldHave(text("Операция одобрена Банком"));
 
         waitForStatus("APPROVED", true);
     }
