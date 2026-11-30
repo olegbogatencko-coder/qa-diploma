@@ -70,4 +70,24 @@ public class ValidationTest {
         paymentPage.fillForm("1111 2222 3333 4444", "12", "23", "IVAN IVANOV", "123");
         $("span.input__sub").shouldHave(Condition.text("Истёк срок действия карты"));
     }
+    @Test
+    void shouldShowErrorIfCvcIsTooShort() {
+        mainPage.clickBuyInCredit();
+        paymentPage.fillForm("1111 2222 3333 4444", "12", "26", "IVAN IVANOV", "12");
+        $("span.input__sub").shouldHave(Condition.text("Неверный формат"));
+    }
+
+    @Test
+    void shouldShowErrorIfMonthIsInvalid() {
+        mainPage.clickBuyInCredit();
+        paymentPage.fillForm("1111 2222 3333 4444", "13", "26", "IVAN IVANOV", "123");
+        $("span.input__sub").shouldHave(Condition.text("Неверный формат"));
+    }
+
+    @Test
+    void shouldShowErrorIfOwnerContainsDigits() {
+        mainPage.clickBuyInCredit();
+        paymentPage.fillForm("1111 2222 3333 4444", "12", "26", "IVAN 123", "123");
+        $("span.input__sub").shouldHave(Condition.text("Неверный формат"));
+    }
 }
