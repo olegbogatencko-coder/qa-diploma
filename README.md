@@ -49,7 +49,8 @@ docker compose up -d
 - [#8](https://github.com/olegbogatencko-coder/qa-diploma/issues/8) — поле "Владелец" принимает цифры без ошибки
 
 ## Документация
-
+## Allure Report
+![Allure Report](docs/images/allure-report.png)
 - [Report.md](Report.md) — отчёт о проведённом тестировании
 - [Summary.md](Summary.md) — отчёт об автоматизации
 - [Plan.md](Plan.md) — план тестирования
